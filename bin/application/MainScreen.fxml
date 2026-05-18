@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="751.0" prefWidth="1066.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.MainScreenController">
+   <children>
+      <MenuBar fx:id="menuBar">
+        <menus>
+          <Menu mnemonicParsing="false" text="File">
+            <items>
+                  <MenuItem fx:id="newMenuOption" mnemonicParsing="false" onAction="#ResetParameters" text="New" />
+              <MenuItem fx:id="openMenuOption" mnemonicParsing="false" onAction="#openFile" text="Open" />
+                  <MenuItem fx:id="saveMenuOption" mnemonicParsing="false" onAction="#saveFile" text="Save" />
+                  <MenuItem fx:id="exitMenuOption" mnemonicParsing="false" onAction="#ExitProgram" text="Exit" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Help">
+            <items>
+              <MenuItem fx:id="aboutMenuOption" mnemonicParsing="false" onAction="#aboutHelp" text="About" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+      <AnchorPane prefHeight="738.0" prefWidth="1066.0">
+         <children>
+            <Button id="singleShotButton" fx:id="singleShotButton" layoutX="905.0" layoutY="315.0" mnemonicParsing="false" onAction="#SingleShot" prefHeight="31.0" prefWidth="71.0" text="Single">
+               <font>
+                  <Font size="14.0" />
+               </font></Button>
+            <TextArea id="textArea" fx:id="textArea" layoutX="1.0" layoutY="422.0" prefHeight="297.0" prefWidth="1066.0" wrapText="true" />
+            <Button id="exitButton" fx:id="exitButton" layoutX="982.0" layoutY="352.0" mnemonicParsing="false" onAction="#ExitProgram" prefHeight="31.0" prefWidth="71.0" text="Exit">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font></Button>
+            <ImageView id="schematicImage" fx:id="schematicImage" fitHeight="238.0" fitWidth="523.0" layoutX="471.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" />
+            <Button id="sweepButton" fx:id="sweepButton" layoutX="905.0" layoutY="277.0" mnemonicParsing="false" onAction="#GenerateSweep" prefHeight="31.0" prefWidth="71.0" text="Sweep">
+               <font>
+                  <Font size="14.0" />
+               </font></Button>
+            <Button id="iterateButton" fx:id="meshTuneButton" layoutX="905.0" layoutY="352.0" mnemonicParsing="false" onAction="#MeshTune" prefHeight="31.0" prefWidth="71.0" text="MTune">
+               <font>
+                  <Font size="14.0" />
+               </font></Button>
+            <Pane layoutX="658.0" layoutY="277.0" prefHeight="137.0" prefWidth="239.0" style="-fx-background-color: #efff7e;">
+               <children>
+                  <Label layoutX="21.0" layoutY="61.0" text="Zin" />
+                  <Label layoutX="15.0" layoutY="104.0" text="Zout" />
+                  <CheckBox fx:id="terminatedCheckBox" layoutX="39.0" layoutY="8.0" mnemonicParsing="false" onAction="#getTerminateImpedance" text="Enable Termination" />
+                  <TextField fx:id="zinRealText" layoutX="54.0" layoutY="57.0" prefHeight="31.0" prefWidth="73.0" />
+                  <Label layoutX="78.0" layoutY="34.0" text="Real" />
+                  <TextField fx:id="zinImagText" layoutX="139.0" layoutY="55.0" prefHeight="31.0" prefWidth="73.0" />
+                  <Label layoutX="144.0" layoutY="33.0" text="Imaginary" />
+                  <TextField fx:id="zoutImagText" layoutX="139.0" layoutY="95.0" prefHeight="31.0" prefWidth="73.0" />
+                  <TextField fx:id="zoutRealText" layoutX="54.0" layoutY="95.0" prefHeight="31.0" prefWidth="73.0" />
+               </children></Pane>
+            <Pane layoutX="1.0" layoutY="4.0" prefHeight="273.0" prefWidth="451.0" style="-fx-background-color: #b9eada;">
+               <children>
+                  <Label layoutX="140.0" layoutY="13.0" text="C1" />
+                  <Label layoutX="8.0" layoutY="42.0" text="Capacitance (pF)" />
+                  <Label layoutX="17.0" layoutY="112.0" text="Motional Capacitance (fF)" />
+                  <Label layoutX="14.0" layoutY="152.0" text="Motional Inductance (mH)" />
+                  <TextField id="realText1" fx:id="y1RText" layoutX="199.0" layoutY="188.0" prefHeight="31.0" prefWidth="54.0" promptText="R" text="11.87" />
+                  <TextField id="imText1" fx:id="y1CText" layoutX="199.0" layoutY="106.0" prefHeight="31.0" prefWidth="54.0" promptText="fF" text="18.77" />
+                  <TextField id="realText2" fx:id="c1Text" layoutX="122.0" layoutY="37.0" prefHeight="31.0" prefWidth="54.0" promptText="pF" text="39" />
+                  <TextField id="imText2" fx:id="y1LText" layoutX="199.0" layoutY="148.0" prefHeight="31.0" prefWidth="54.0" promptText="mH" text="55.89" />
+                  <Label layoutX="216.0" layoutY="78.0" text="Y1" />
+                  <TextField id="realText1" fx:id="y1CSText" layoutX="198.0" layoutY="225.0" prefHeight="31.0" prefWidth="54.0" promptText="pF" text="5" />
+                  <TextField id="realText2" fx:id="c3Text" layoutX="180.0" layoutY="37.0" prefHeight="31.0" prefWidth="54.0" promptText="pF" text="68" />
+                  <Label layoutX="198.0" layoutY="13.0" text="C3" />
+                  <TextField id="realText2" fx:id="c4Text" layoutX="238.0" layoutY="37.0" prefHeight="31.0" prefWidth="54.0" promptText="pF" text="82" />
+                  <TextField id="realText1" fx:id="y2CSText" layoutX="257.0" layoutY="225.0" prefHeight="31.0" prefWidth="54.0" promptText="pF" text="5" />
+                  <Label layoutX="276.0" layoutY="78.0" text="Y2" />
+                  <TextField id="imText2" fx:id="y2LText" layoutX="258.0" layoutY="148.0" prefHeight="31.0" prefWidth="54.0" promptText="mH" text="55.89" />
+                  <TextField id="imText1" fx:id="y2CText" layoutX="257.0" layoutY="106.0" prefHeight="31.0" prefWidth="54.0" promptText="fF" text="18.77" />
+                  <TextField id="realText1" fx:id="y2RText" layoutX="258.0" layoutY="188.0" prefHeight="31.0" prefWidth="54.0" promptText="R" text="11.87" />
+                  <TextField id="realText1" fx:id="y3RText" layoutX="316.0" layoutY="186.0" prefHeight="31.0" prefWidth="54.0" promptText="R" text="11.87" />
+                  <TextField id="imText1" fx:id="y3CText" layoutX="316.0" layoutY="105.0" prefHeight="31.0" prefWidth="54.0" promptText="fF" text="18.77" />
+                  <TextField id="imText2" fx:id="y3LText" layoutX="316.0" layoutY="148.0" prefHeight="31.0" prefWidth="54.0" promptText="mH" text="55.89" />
+                  <Label layoutX="335.0" layoutY="78.0" text="Y3" />
+                  <TextField id="realText1" fx:id="y3CSText" layoutX="316.0" layoutY="225.0" prefHeight="31.0" prefWidth="54.0" promptText="pF" text="5" />
+                  <TextField id="realText2" fx:id="c5Text" layoutX="301.0" layoutY="37.0" prefHeight="31.0" prefWidth="54.0" promptText="pF" text="68" />
+                  <TextField id="realText2" fx:id="c2Text" layoutX="360.0" layoutY="37.0" prefHeight="31.0" prefWidth="54.0" promptText="pF" text="39" />
+                  <TextField id="realText1" fx:id="y4CSText" layoutX="379.0" layoutY="225.0" prefHeight="31.0" prefWidth="54.0" promptText="pF" text="5" />
+                  <Label layoutX="396.0" layoutY="78.0" text="Y4" />
+                  <TextField id="imText2" fx:id="y4LText" layoutX="377.0" layoutY="147.0" prefHeight="31.0" prefWidth="54.0" promptText="mH" text="55.89" />
+                  <TextField id="imText1" fx:id="y4CText" layoutX="377.0" layoutY="105.0" prefHeight="31.0" prefWidth="54.0" promptText="fF" text="18.77" />
+                  <TextField id="realText1" fx:id="y4RText" layoutX="377.0" layoutY="186.0" prefHeight="31.0" prefWidth="54.0" promptText="R" text="11.87" />
+                  <Label layoutX="256.0" layoutY="13.0" text="C4" />
+                  <Label layoutX="319.0" layoutY="13.0" text="C5" />
+                  <Label layoutX="370.0" layoutY="13.0" text="C2" />
+                  <Label layoutX="33.0" layoutY="193.0" text="Motional Resistance (R)" />
+                  <Label layoutX="62.0" layoutY="230.0" text="Case Capitance (pF)" />
+               </children>
+            </Pane>
+            <Pane layoutY="277.0" prefHeight="137.0" prefWidth="659.0" style="-fx-background-color: #b9d5e8;">
+               <children>
+                  <TextField id="realText2" fx:id="startFreqText" layoutX="93.0" layoutY="10.0" prefHeight="31.0" prefWidth="132.0" promptText="Hz" text="4900000" />
+                  <TextField id="realText2" fx:id="endFreqText" layoutX="93.0" layoutY="52.0" prefHeight="31.0" prefWidth="132.0" promptText="Hz" text="4930000" />
+                  <Label layoutX="20.0" layoutY="17.0" text="Start Freq" />
+                  <Label layoutX="23.0" layoutY="57.0" text="End Freq" />
+                  <TextField id="realText2" fx:id="incFreqText" layoutX="93.0" layoutY="93.0" prefHeight="31.0" prefWidth="132.0" promptText="Hz" text="100" />
+                  <Label layoutX="31.0" layoutY="98.0" text="Inc Freq" />
+                  <RadioButton id="plotZButton" fx:id="plotZButton" layoutX="429.0" layoutY="47.0" mnemonicParsing="false" onAction="#RadioButton" selected="true" text="Plot |Z|">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="plotGroup" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton id="plotDBButton" fx:id="plotDBButton" layoutX="429.0" layoutY="17.0" mnemonicParsing="false" onAction="#RadioButton" selected="true" text="Plot |dB|" toggleGroup="$plotGroup" />
+                  <RadioButton id="singleValueButton" fx:id="singleValueButton" layoutX="429.0" layoutY="77.0" mnemonicParsing="false" onAction="#RadioButton" text="Single Freq" toggleGroup="$plotGroup" />
+                  <RadioButton id="optimizeZButton" fx:id="optimizeZButton" layoutX="549.0" layoutY="47.0" mnemonicParsing="false" onAction="#RadioButton" text="Optimize Z" toggleGroup="$plotGroup" />
+                  <CheckBox id="printDataCheckBox" fx:id="printDataCheckBox" layoutX="432.0" layoutY="109.0" mnemonicParsing="false" text="Print Data" />
+                  <RadioButton id="optimizeCButton" fx:id="optimizeCButton" layoutX="549.0" layoutY="77.0" mnemonicParsing="false" onAction="#RadioButton" text="Optimize C" toggleGroup="$plotGroup" />
+                  <RadioButton id="loopInfoButton" fx:id="loopInfoButton" layoutX="549.0" layoutY="17.0" mnemonicParsing="false" selected="true" text="Loop Info" />
+                  <RadioButton id="chebyshevButton" fx:id="chebyshevButton" layoutX="242.0" layoutY="15.0" mnemonicParsing="false" onAction="#RadioButton" selected="true" text="0.1dB Chebyshev ">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="filterType" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton id="butterworthButton" fx:id="butterworthButton" layoutX="242.0" layoutY="47.0" mnemonicParsing="false" onAction="#RadioButton" text="Butterworth" toggleGroup="$filterType" />
+                  <RadioButton id="cohnButton" fx:id="cohnButton" layoutX="242.0" layoutY="77.0" mnemonicParsing="false" onAction="#RadioButton" selected="true" text="Cohn" toggleGroup="$filterType" />
+                  <TextField id="bandwidthText" fx:id="bandwidthText" layoutX="321.0" layoutY="104.0" prefHeight="31.0" prefWidth="53.0" promptText="Hz" text="2500" />
+                  <Label layoutX="242.0" layoutY="109.0" prefHeight="21.0" prefWidth="82.0" text="Bandwidth" />
+               </children>
+            </Pane>
+            <Button id="optimizeButton" fx:id="optimizeButton" layoutX="982.0" layoutY="277.0" mnemonicParsing="false" onAction="#Optimize" prefHeight="31.0" prefWidth="71.0" text="Optmz">
+               <font>
+                  <Font size="14.0" />
+               </font></Button>
+            <Button id="designButton" fx:id="designButton" layoutX="982.0" layoutY="315.0" mnemonicParsing="false" onAction="#Design" prefHeight="31.0" prefWidth="71.0" text="Design">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+          </children>
+      </AnchorPane>
+   </children>
+</VBox>
